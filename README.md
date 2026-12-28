@@ -12,7 +12,7 @@ You need the game itself. Lite is made for the Steam version (1.5.0.5) on Window
 
 ## How to play
 
-1. Unpack the whole zip. `Delta Force BHD Lite.exe` and `Menus.pff` have to stay together.
+1. Unpack the whole zip. `Delta Force BHD Lite.exe`, `Menus.pff` and the folder `Mod` have to stay together.
 2. Start `Delta Force BHD Lite.exe`. It finds the Steam version by itself. If your game is somewhere else, click **Change folder** and choose `dfbhd.exe`.
 3. Choose your settings on the **Graphics** page, or leave them as they are.
 4. Click **Play**.
@@ -43,7 +43,7 @@ The game itself looks and plays as it did in 2003: no new graphics, plants, text
 
 | File | What it is |
 | --- | --- |
-| `d3d8.dll` | The mod. The game loads it when it starts |
+| `d3d8.dll` | The mod, a copy of `Mod\d3d8.dll`. The game loads it when it starts |
 | `exp4.pff` | The menus, a copy of `Menus.pff` |
 | `bhdmod.ini`, `bhdmod.log` | The settings and a log |
 | `_VIDTEST.TXT` | Skips the old video card test of the game |
@@ -55,14 +55,22 @@ The other files of the game stay as they are.
 
 ## Good to know
 
-- Windows can warn that it doesn't know the program, because it isn't signed. A few virus scanners may call it suspicious too: the launcher carries the mod inside it and puts it in your game folder as a DLL that the game loads, and some scanners distrust that in an unsigned program. The source code is in the source folder, and the release notes give the SHA-256 of the zip so you can check your download.
+- Windows can warn that it doesn't know the program, because it isn't signed.
 - Another mod that brings its own `dinput8.dll` can change the resolution too. The launcher tells you and offers to switch it off. Nothing gets deleted.
 - If the game doesn't start, look in `bhdmod.log` in your game folder. Please add that file when you report a problem.
 - Not tested with the Team Sabre missions yet.
 
+## My virus scanner complains
+
+A few scanners can call the launcher or the mod suspicious. In version 1.0 that was 5 of the 68 scanners on VirusTotal. The others, such as Microsoft, Kaspersky, ESET, Bitdefender and Malwarebytes, found nothing.
+
+Why it can happen: the program is new, it isn't signed, and the mod changes the game in memory while it starts. Many game mods work like that, but some malware does too.
+
+What it does: it looks up where Steam is, copies its files to the game folder, saves your settings and starts the game. It doesn't use the internet. You can read all the code here and build it yourself. If you don't trust it, don't use it.
+
 ## Building it yourself
 
-- **Launcher:** run `source/launcher/build.bat` on Windows. It uses the C# compiler that comes with Windows. The launcher carries the mod inside it as `bhdmod.dll`.
+- **Launcher:** run `source/launcher/build.bat` on Windows. It uses the C# compiler that comes with Windows, and puts the mod (`bhdmod.dll`) next to the launcher as `Mod\d3d8.dll`. You also need `Menus.pff` from the release.
 - **Mod:** run `source/mod/build.sh` with 32-bit mingw-w64, then copy `d3d8.dll` to `source/launcher/bhdmod.dll`.
 
 The `gfx` folder holds new graphics for a bigger version of this project. They stay switched off in Lite.
