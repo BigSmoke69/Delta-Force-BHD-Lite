@@ -6,7 +6,7 @@ Delta Force: Black Hawk Down (2003) as it was, with sharp menus and settings for
 
 ## Download
 
-Go to **Releases** on the right side of this page and download `Delta-Force-BHD-Lite-1.0.zip`.
+Go to **Releases** on the right side of this page and download `Delta-Force-BHD-Lite-1.1.zip`.
 
 You need the game itself. Lite is made for the Steam version (1.5.0.5) on Windows 10 and 11.
 
@@ -55,7 +55,7 @@ The other files of the game stay as they are.
 
 ## Good to know
 
-- Windows can warn that it doesn't know the program, because it isn't signed.
+- Windows can warn that it doesn't know the program, because it isn't signed. A few virus scanners may call it suspicious too: the launcher carries the mod inside it and puts it in your game folder as a DLL that the game loads, and some scanners distrust that in an unsigned program. The source code is in the source folder, and the release notes give the SHA-256 of the zip so you can check your download.
 - Another mod that brings its own `dinput8.dll` can change the resolution too. The launcher tells you and offers to switch it off. Nothing gets deleted.
 - If the game doesn't start, look in `bhdmod.log` in your game folder. Please add that file when you report a problem.
 - Not tested with the Team Sabre missions yet.
