@@ -1,0 +1,6 @@
+LIBRARY d3d8
+EXPORTS
+  Direct3DCreate8 = Mod_Direct3DCreate8@4 @5
+  ValidateVertexShader = Mod_ValidateVertexShader@20 @3
+  ValidatePixelShader = Mod_ValidatePixelShader@16 @2
+  DebugSetMute = Mod_DebugSetMute@0 @1
